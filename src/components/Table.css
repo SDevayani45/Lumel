@@ -1,0 +1,51 @@
+.table-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.hierarchy-table {
+  border-collapse: collapse;
+  width: 85%;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  border: 1px solid #999;
+}
+
+.hierarchy-table th,
+.hierarchy-table td {
+  border: 1px solid #999;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.hierarchy-table th {
+  font-weight: bold;
+  text-align: center;
+}
+
+.hierarchy-table input {
+  width: 80px;
+  padding: 5px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+}
+
+.hierarchy-table button {
+  padding: 5px 8px;
+  border: none;
+  border-radius: 4px;
+  background-color: #2b7cff;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.hierarchy-table button:hover {
+  background-color: #1a5fd1;
+}
+
+.grand-total {
+  font-weight: bold;
+  background-color: #e9f3ff;
+}
