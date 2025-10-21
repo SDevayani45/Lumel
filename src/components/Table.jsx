@@ -7,7 +7,7 @@ const Table = ({ rows, setRows }) => {
 
     return (
         <div className="table-container">
-            <table className="hierarchy-table">
+            <table className="table-body">
                 <thead>
                     <tr>
                         <th>Label</th>

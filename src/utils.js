@@ -25,33 +25,38 @@ export const updateValueByPercentage = (rows, id, percentage) => {
 };
 
 export const updateValueDirectly = (rows, id, newValue) => {
-  const traverse = (nodes) =>
-    nodes.map((node) => {
+  const traverse = (nodes) => {
+    return nodes.map((node) => {
+      // If this is the node to update
       if (node.id === id) {
-        // If parent, redistribute to children
+        // If it has children, distribute the value proportionally
         if (node.children) {
           const total = node.children.reduce((sum, child) => sum + child.value, 0);
-          const updatedChildren = node.children.map((child) => {
-            const ratio = child.value / total;
-            const updatedValue = newValue * ratio;
-            return {
-              ...child,
-              value: updatedValue
-            };
-          });
+          const updatedChildren = node.children.map((child) => ({
+            ...child,
+            value: (child.value / total) * newValue,
+          }));
           const updatedNode = {
             ...node,
             value: newValue,
-            children: updatedChildren
+            children: updatedChildren,
           };
           return updateParentValues(updatedNode);
-        } else {
-          return { ...node, value: newValue };
-        }
-      } else if (node.children) {
-        return updateParentValues({ ...node, children: traverse(node.children) });
+        } 
+        // Leaf node: just update value
+        return { ...node, value: newValue };
       }
+
+      // Node is not the target: traverse children if any
+      if (node.children) {
+        return { ...node, children: traverse(node.children) };
+      }
+
+      // Node is not affected
       return node;
     });
+  };
+
   return traverse(rows);
 };
+
